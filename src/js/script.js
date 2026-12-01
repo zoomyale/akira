@@ -1,133 +1,304 @@
-jQuery(function($) {
+(function () {
+  'use strict';
 
-  var html = $('html');
-  var viewport = $(window);
-
-  /* ==========================================================================
-     Menu
-     ========================================================================== */
-
-  function menu() {
-    html.toggleClass('menu-active');
-  };
-
-  $('#menu').on({
-    'click': function() {
-      menu();
+  function storageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
     }
-  });
+  }
 
-  $('.nav-menu').on({
-    'click': function() {
-      menu();
+  function storageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {
+      // Ignore storage errors in restricted environments
     }
-  });
+  }
 
-  $('.nav-close').on({
-    'click': function() {
-      menu();
+  function storageRemove(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (e) {
+      // Ignore storage errors in restricted environments
     }
-  });
+  }
 
-  viewport.on({
-    'resize': function() {
-      html.removeClass('menu-active');
-    },
-    'orientationchange': function() {
-      html.removeClass('menu-active');
+  document.addEventListener('DOMContentLoaded', function () {
+    var html = document.documentElement;
+
+    /* ========================================================================
+       Menu
+       ======================================================================== */
+    var menu = document.getElementById('menu');
+    var navMenu = document.querySelector('.nav-menu');
+    var navClose = document.querySelector('.nav-close');
+
+    function toggleMenu() {
+      html.classList.toggle('menu-active');
     }
-  });
 
-  /* ==========================================================================
-   ghostHunter
-   ========================================================================== */
+    function closeMenu() {
+      html.classList.remove('menu-active');
+    }
 
-  if (typeof ghosthunter_key !== 'undefined') {
-    var searchField = $("#search-field");
-    $(".nav-search").css({
-      'display': 'block'
-    });
+    if (menu) menu.addEventListener('click', toggleMenu);
+    if (navMenu) navMenu.addEventListener('click', toggleMenu);
+    if (navClose) navClose.addEventListener('click', toggleMenu);
 
-    $('.nav-search').on({
-      'click': function() {
-        html.addClass('search-active');
-        searchField.focus();
-        html.removeClass('menu-active');
+    window.addEventListener('resize', closeMenu, { passive: true });
+    window.addEventListener('orientationchange', closeMenu);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && html.classList.contains('menu-active')) {
+        closeMenu();
       }
     });
 
-    $('.search-close').on({
-      'click': function() {
-        html.removeClass('search-active');
-        searchField.val('');
-        $('#results').empty();
-      }
-    });
+    /* ========================================================================
+       Parallax Cover
+       ======================================================================== */
+    var cover = document.querySelector('.cover');
+    if (cover) {
+      var coverHeight = cover.offsetHeight;
+      var coverTicking = false;
 
-    $(document).keydown(function(e) {
-      if (e.key === "Escape") { // escape key maps to keycode `27`
-        if (html.hasClass('search-active')) {
-          html.removeClass('search-active');
-          searchField.val('');
-          $('#results').empty();
+      function updateParallax() {
+        var scrollTop = window.scrollY || html.scrollTop || 0;
+        var coverPosition = scrollTop > 0 ? Math.floor(scrollTop * 0.25) : 0;
+        cover.style.transform = 'translate3d(0, ' + coverPosition + 'px, 0)';
+        if (scrollTop < coverHeight) {
+          html.classList.add('cover-active');
+        } else {
+          html.classList.remove('cover-active');
+        }
+      }
+
+      function onCoverScroll() {
+        if (!coverTicking) {
+          coverTicking = true;
+          window.requestAnimationFrame(function () {
+            updateParallax();
+            coverTicking = false;
+          });
+        }
+      }
+
+      function onCoverResize() {
+        coverHeight = cover.offsetHeight;
+        onCoverScroll();
+      }
+
+      updateParallax();
+      window.addEventListener('scroll', onCoverScroll, { passive: true });
+      window.addEventListener('resize', onCoverResize, { passive: true });
+      window.addEventListener('orientationchange', onCoverResize);
+    }
+
+    /* ========================================================================
+       Gallery
+       ======================================================================== */
+    var galleryImages = document.querySelectorAll('.kg-gallery-image img');
+    galleryImages.forEach(function (image) {
+      var container = image.closest('.kg-gallery-image');
+      if (container && image.hasAttribute('width') && image.hasAttribute('height')) {
+        var width = parseFloat(image.getAttribute('width'));
+        var height = parseFloat(image.getAttribute('height'));
+        if (width > 0 && height > 0) {
+          container.style.flex = (width / height) + ' 1 0%';
         }
       }
     });
 
-    searchField.ghostHunter({
-      results: "#results",
-      result_template: '<article class="post"><div class="inner"><div class="box post-box"><h2 class="post-title"><a href="{{link}}">{{title}}</a></h2><span class="post-meta">On <span class="post-date">{{pubDate}}</span></span></div></div></article>',
-      info_template: '',
-      displaySearchInfo: true,
-      includebodysearch: true
-    });
-  }
+    /* ========================================================================
+       Theme Switcher
+       ======================================================================== */
+    var themeToggle = document.querySelector('.js-theme');
+    var themeText = themeToggle ? themeToggle.querySelector('.theme-text') : null;
 
-  /* ==========================================================================
-   Parallax cover
-   ========================================================================== */
-
-  var cover = $('.cover');
-  var coverPosition = 0;
-
-  function prlx() {
-    if (cover.length >= 1) {
-      var windowPosition = viewport.scrollTop();
-      (windowPosition > 0) ? coverPosition = Math.floor(windowPosition * 0.25): coverPosition = 0;
-      cover.css({
-        '-webkit-transform': 'translate3d(0, ' + coverPosition + 'px, 0)',
-        'transform': 'translate3d(0, ' + coverPosition + 'px, 0)'
-      });
-      (viewport.scrollTop() < cover.height()) ? html.addClass('cover-active'): html.removeClass('cover-active');
+    function applySystemTheme() {
+      html.classList.remove('theme-dark', 'theme-light');
+      storageRemove('akira_theme');
+      if (themeText) {
+        themeText.textContent = themeToggle.getAttribute('data-system');
+      }
     }
-  }
-  prlx();
 
-  viewport.on({
-    'scroll': function() {
-      prlx();
-    },
-    'resize': function() {
-      prlx();
-    },
-    'orientationchange': function() {
-      prlx();
+    function applyDarkTheme() {
+      html.classList.remove('theme-light');
+      html.classList.add('theme-dark');
+      storageSet('akira_theme', 'dark');
+      if (themeText) {
+        themeText.textContent = themeToggle.getAttribute('data-dark');
+      }
+    }
+
+    function applyLightTheme() {
+      html.classList.remove('theme-dark');
+      html.classList.add('theme-light');
+      storageSet('akira_theme', 'light');
+      if (themeText) {
+        themeText.textContent = themeToggle.getAttribute('data-light');
+      }
+    }
+
+    if (themeToggle) {
+      switch (storageGet('akira_theme')) {
+        case 'dark':
+          applyDarkTheme();
+          break;
+        case 'light':
+          applyLightTheme();
+          break;
+        default:
+          applySystemTheme();
+          break;
+      }
+
+      themeToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!html.classList.contains('theme-dark') && !html.classList.contains('theme-light')) {
+          applyDarkTheme();
+        } else if (html.classList.contains('theme-dark')) {
+          applyLightTheme();
+        } else {
+          applySystemTheme();
+        }
+      });
+    }
+
+    /* ========================================================================
+       Post & Page Content Enhancements
+       ======================================================================== */
+    var postContent = document.querySelector('.post-content');
+    if (postContent) {
+      // Responsive videos with reframe
+      if (typeof window.reframe === 'function') {
+        var videoSources = [
+          '.post-content iframe[src*="youtube.com"]',
+          '.post-content iframe[src*="youtube-nocookie.com"]',
+          '.post-content iframe[src*="player.vimeo.com"]',
+          '.post-content iframe[src*="player.bilibili.com"]',
+          '.post-content iframe[src*="kickstarter.com"][src*="video.html"]',
+          '.post-content object',
+          '.post-content embed'
+        ];
+        var videos = document.querySelectorAll(videoSources.join(','));
+        if (videos.length > 0) {
+          window.reframe(videos);
+        }
+      }
+
+      // Code highlighting (lazy-loaded) & line numbers
+      var codeBlocks = postContent.querySelectorAll('pre code');
+      if (codeBlocks.length > 0) {
+        codeBlocks.forEach(function (codeBlock) {
+          if (!codeBlock.classList.contains('language-text')) {
+            var rawText = codeBlock.textContent || '';
+            var lineCount = rawText.replace(/\n$/, '').split('\n').length;
+            if (lineCount > 0) {
+              var fragment = document.createDocumentFragment();
+              var linesContainer = document.createElement('div');
+              linesContainer.className = 'lines';
+              for (var i = 1; i <= lineCount; i++) {
+                var span = document.createElement('span');
+                span.className = 'line';
+                span.setAttribute('aria-hidden', 'true');
+                span.textContent = String(i);
+                fragment.appendChild(span);
+              }
+              linesContainer.appendChild(fragment);
+              if (codeBlock.parentNode) {
+                codeBlock.parentNode.appendChild(linesContainer);
+              }
+            }
+          }
+        });
+
+        var runHighlight = function () {
+          if (typeof window.hljs === 'undefined') return;
+          codeBlocks.forEach(function (codeBlock) {
+            window.hljs.highlightElement(codeBlock);
+          });
+        };
+
+        if (typeof window.hljs !== 'undefined') {
+          runHighlight();
+        } else {
+          var mainScript = document.getElementById('akira-script');
+          var hljsUrl = mainScript ? mainScript.getAttribute('data-hljs') : '';
+          if (hljsUrl) {
+            var hljsScript = document.createElement('script');
+            hljsScript.src = hljsUrl;
+            hljsScript.async = true;
+            hljsScript.onload = runHighlight;
+            document.head.appendChild(hljsScript);
+          }
+        }
+      }
+
+      // Reading progress bar (GPU-composited via scaleX)
+      var progressBar = document.querySelector('.progress-bar');
+      var progressContainer = document.querySelector('.progress-container');
+      if (progressBar && progressContainer) {
+        var progressTicking = false;
+
+        function updateReadingProgress() {
+          var rect = postContent.getBoundingClientRect();
+          var scrollTop = window.scrollY || html.scrollTop || 0;
+          var postBottom = rect.top + scrollTop + postContent.offsetHeight;
+          var viewportHeight = window.innerHeight;
+          var denominator = postBottom - viewportHeight + viewportHeight / 3;
+          var progress = denominator > 0
+            ? 100 - (((postBottom - (scrollTop + viewportHeight) + viewportHeight / 3) / denominator) * 100)
+            : 100;
+          var clamped = Math.max(0, Math.min(progress, 100));
+
+          progressBar.style.transform = 'scaleX(' + (clamped / 100) + ')';
+          if (progress > 100) {
+            progressContainer.classList.add('complete');
+          } else {
+            progressContainer.classList.remove('complete');
+          }
+        }
+
+        function onProgressUpdate() {
+          if (!progressTicking) {
+            progressTicking = true;
+            window.requestAnimationFrame(function () {
+              updateReadingProgress();
+              progressTicking = false;
+            });
+          }
+        }
+
+        updateReadingProgress();
+        window.addEventListener('scroll', onProgressUpdate, { passive: true });
+        window.addEventListener('resize', onProgressUpdate, { passive: true });
+        window.addEventListener('orientationchange', onProgressUpdate);
+      }
+    }
+
+    /* ========================================================================
+       Native Web Share Button
+       ======================================================================== */
+    var shareButton = document.getElementById('share-button');
+    if (shareButton) {
+      if (typeof navigator.share === 'function') {
+        shareButton.addEventListener('click', function () {
+          navigator.share({
+            title: shareButton.getAttribute('data-title') || document.title,
+            url: shareButton.getAttribute('data-url') || window.location.href
+          }).catch(function () {
+            // User cancelled share dialog
+          });
+        });
+      } else {
+        var shareContainer = shareButton.closest('.post-share');
+        if (shareContainer) {
+          shareContainer.style.display = 'none';
+        }
+      }
     }
   });
-
-  /* ==========================================================================
-     Gallery
-     ========================================================================== */
-
-  function gallery() {
-    var images = document.querySelectorAll('.kg-gallery-image img');
-    images.forEach(function(image) {
-      var container = image.closest('.kg-gallery-image');
-      var width = image.attributes.width.value;
-      var height = image.attributes.height.value;
-      var ratio = width / height;
-      container.style.flex = ratio + ' 1 0%';
-    });
-  }
-  gallery();
-});
+})();

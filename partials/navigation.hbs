@@ -1,15 +1,15 @@
 {{#if isSecondary}}
-    {{#foreach navigation}}
+	{{#foreach navigation}}
 		<li class="nav-{{slug}}">
-			<a title="{{label}}" href="{{url}}" target="_blank">
-				<i class="icon icon-{{slug}}"></i><span>{{label}}</span>
+			<a title="{{label}}" aria-label="{{label}}" href="{{url}}" target="_blank" rel="noopener noreferrer">
+				<i class="icon icon-{{slug}}" aria-hidden="true"></i><span>{{label}}</span>
 			</a>
 		</li>
-        {{/foreach}}
+	{{/foreach}}
 {{else}}
-    <ul role="navigation" aria-label="Navigation">
+	<ul>
 		{{#foreach navigation}}
-			<li class="nav-{{slug}}{{#if current}} active{{/if}}" role="presentation"><a href="{{url absolute="true"}}"><span>{{label}}</span></a></li>
+			<li class="nav-{{slug}}{{#if current}} active{{/if}}"><a href="{{url absolute="true"}}"><span>{{label}}</span></a></li>
 		{{/foreach}}
 	</ul>
 {{/if}}

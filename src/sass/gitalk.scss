@@ -1,0 +1,124 @@
+@use "gitalk/dist/gitalk";
+
+.markdown-body {
+  font-family: inherit;
+  color: var(--color-content-main);
+}
+
+.gt-container {
+  text-align: left;
+
+  a {
+    color: var(--ghost-accent-color);
+
+    &:hover {
+      color: var(--ghost-accent-color);
+      border-color: var(--ghost-accent-color);
+      opacity: 0.85;
+    }
+
+    &.is--active {
+      color: var(--color-content-lead);
+    }
+  }
+
+  .gt-svg svg {
+    fill: var(--color-content-secondary);
+  }
+
+  .gt-spinner:before {
+    border-top-color: var(--ghost-accent-color);
+  }
+
+  .gt-btn {
+    border-color: var(--ghost-accent-color);
+    background-color: var(--ghost-accent-color);
+    color: #fff;
+  }
+
+  .gt-btn-preview {
+    background-color: var(--color-background-main);
+    color: var(--ghost-accent-color);
+
+    &:hover {
+      background-color: var(--color-background-secondary);
+      border-color: var(--ghost-accent-color);
+    }
+  }
+
+  .gt-btn-public:hover,
+  .gt-btn-login:hover {
+    background-color: var(--ghost-accent-color);
+    border-color: var(--ghost-accent-color);
+    opacity: 0.9;
+  }
+
+  .gt-link {
+    border-bottom-color: var(--ghost-accent-color);
+  }
+
+  .gt-meta {
+    border-bottom-color: var(--color-background-contrast);
+  }
+
+  .gt-user .is--poping .gt-ico svg {
+    fill: var(--ghost-accent-color);
+  }
+
+  .gt-popup {
+    background: var(--color-background-main);
+    border-color: var(--color-background-contrast);
+
+    .gt-action.is--active:before {
+      background: var(--ghost-accent-color);
+    }
+  }
+
+  .gt-header-textarea {
+    background-color: var(--color-background-main);
+    border-color: var(--color-background-contrast);
+    color: var(--color-content-main);
+
+    &:hover {
+      background-color: var(--color-background-main);
+    }
+  }
+
+  .gt-header-preview {
+    background-color: var(--color-background-main);
+    border-color: var(--color-background-contrast);
+    color: var(--color-content-main);
+  }
+
+  .gt-header-controls-tip {
+    color: var(--color-content-secondary);
+
+    &:hover {
+      color: var(--color-content-main);
+    }
+  }
+
+  .gt-comment-content,
+  .gt-comment-admin .gt-comment-content {
+    background-color: var(--color-background-main);
+    border: 1px solid var(--color-background-contrast);
+    border-radius: 3px;
+
+    &:hover {
+      box-shadow: 0 0.35em 1.5em 0 rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .gt-comment-username {
+    color: var(--ghost-accent-color);
+  }
+
+  .gt-comment-text,
+  .gt-comment-date {
+    color: var(--color-content-secondary);
+  }
+
+  .gt-comment-body {
+    color: var(--color-content-main) !important;
+  }
+}

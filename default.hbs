@@ -1,65 +1,139 @@
 <!DOCTYPE html>
-<html lang="{{@site.lang}}">
+<html lang="{{@site.locale}}">
 <head>
+	{{!-- Document Settings --}}
 	<meta charset="utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 
+	{{!-- Base Meta --}}
 	<title>{{meta_title}}</title>
-
 	<meta name="HandheldFriendly" content="True" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+	{{!-- Styles --}}
 	<link rel="stylesheet" type="text/css" href="{{asset "css/style.css"}}" />
-	<link rel="stylesheet" media="all" href="{{asset "css/han.min.css"}}">
-	<link rel="stylesheet" media="all" href="{{asset "css/gitalk.css"}}">
+	<link rel="stylesheet" media="all" href="{{asset "css/han.min.css"}}" />
+	{{{block "styles"}}}
+
+	{{!-- Prevent dark/light mode FOUC --}}
+	{{#match @custom.color_scheme "Dark"}}
+		<script>
+			document.documentElement.classList.add('theme-dark');
+			try { localStorage.setItem('akira_theme', 'dark'); } catch (e) {}
+		</script>
+		<style>.js-theme { display: none !important; }</style>
+	{{else match @custom.color_scheme "Light"}}
+		<script>
+			document.documentElement.classList.add('theme-light');
+			try { localStorage.setItem('akira_theme', 'light'); } catch (e) {}
+		</script>
+		<style>.js-theme { display: none !important; }</style>
+	{{else}}
+		<script>
+			(function () {
+				var localTheme = null;
+				try { localTheme = localStorage.getItem('akira_theme'); } catch (e) {}
+				if (localTheme === 'dark') {
+					document.documentElement.classList.add('theme-dark');
+				} else if (localTheme === 'light') {
+					document.documentElement.classList.add('theme-light');
+				}
+			})();
+		</script>
+	{{/match}}
+
+	{{#match @custom.color_scheme "!=" "Light"}}
+		{{#if @custom.darkmode_accent_color}}
+			<style>
+				.theme-dark:root {
+					--ghost-accent-color: {{@custom.darkmode_accent_color}};
+				}
+				@media (prefers-color-scheme: dark) {
+					html:not(.theme-light):root {
+						--ghost-accent-color: {{@custom.darkmode_accent_color}};
+					}
+				}
+			</style>
+		{{/if}}
+	{{/match}}
 
 	{{ghost_head}}
 </head>
 
 <body class="{{body_class}}">
 
-	<div class="nav-header">
-		<nav class="nav-wrapper">
+	<div class="viewport">
+		<div class="nav-header">
+			<nav class="nav-wrapper" aria-label="{{t "Main"}}">
 				{{#if @site.logo}}
-				<span class="logo">
-					<a href="{{@site.url}}" title="{{t "Home"}}"><img src="{{@site.logo}}" alt="{{t "Logo"}}" /></a>
-				</span>
+					<span class="logo">
+						<a href="{{@site.url}}" title="{{t "Home"}}"><img src="{{@site.logo}}" alt="{{@site.title}}" /></a>
+					</span>
 				{{/if}}
 				{{navigation}}
 				<ul class="nav-side">
 					{{#if @site.secondary_navigation}}
-					{{navigation type="secondary"}}
+						{{navigation type="secondary"}}
 					{{/if}}
-					{{#if @labs.subscribers}}
-					<li class="nav-subscribe"><a title="Subscribe" href="{{@site.url}}/subscribe/" target="_blank"><i class="icon icon-mail"></i><span>{{t "Subscribe"}}</span></a></li>
-					{{/if}}
-					<li class="nav-rss"><a title="RSS" href="{{@site.url}}/rss/" target="_blank"><i class="icon icon-rss"></i><span>RSS</span></a></li>
+					<li class="nav-rss">
+						<a title="RSS" aria-label="RSS" href="{{@site.url}}/rss/" target="_blank" rel="noopener noreferrer">
+							<i class="icon icon-rss" aria-hidden="true">{{> "icons/icon-rss"}}</i><span>RSS</span>
+						</a>
+					</li>
+					<li class="nav-search">
+						<a title="{{t "Search"}}" aria-label="{{t "Search"}}" role="button" data-ghost-search>
+							<i class="icon icon-search" aria-hidden="true">{{> "icons/icon-search"}}</i><span>{{t "Search"}}</span>
+						</a>
+					</li>
 				</ul>
-		</nav>
+				{{#if @site.members_enabled}}
+					<span class="nav-members">
+						{{#unless @member}}
+							{{#unless @site.members_invite_only}}
+								<a class="nav-button-secondary" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
+								{{#unless hideSubscribeButton}}
+									<a class="nav-button-primary" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
+								{{/unless}}
+							{{else}}
+								<a class="nav-button-primary" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
+							{{/unless}}
+						{{else}}
+							<a class="nav-button-secondary" href="#/portal/account" data-portal="account">{{t "Account"}}</a>
+						{{/unless}}
+					</span>
+				{{/if}}
+			</nav>
 
-		<div class="nav-wrapper-control">
-			<div class="inner">
-				<a class="nav-menu"><i class="icon icon-menu"></i>{{t "Menu"}}</a>
+			<div class="nav-wrapper-control">
+				<div class="inner">
+					<a class="nav-menu" role="button"><i class="icon icon-menu" aria-hidden="true">{{> "icons/icon-menu"}}</i> {{t "Menu"}}</a>
+					<a class="nav-search" title="{{t "Search"}}" aria-label="{{t "Search"}}" role="button" data-ghost-search><i class="icon icon-search" aria-hidden="true">{{> "icons/icon-search"}}</i></a>
+				</div>
 			</div>
 		</div>
+		<div class="nav-close" role="button" aria-label="{{t "Close"}}"></div>
+
+		<section class="page-wrapper han-init-context">
+
+			{{{body}}}
+
+			<div class="nav-footer">
+				<nav class="nav-wrapper" aria-label="{{t "Footer"}}">
+					<span class="nav-copy">{{@site.title}} &copy; {{date format="YYYY"}}</span>
+					<span class="nav-center">
+						<span class="nav-mode">
+							<a class="js-theme" href="#" data-system="{{t "System"}}" data-dark="{{t "Dark"}}" data-light="{{t "Light"}}"><span class="theme-icon"></span><span class="theme-text">{{t "System"}}</span></a>
+						</span>
+					</span>
+					<span class="nav-credits">{{t "Published with"}} <a href="https://ghost.org" target="_blank" rel="noopener noreferrer">Ghost</a> &bull; {{t "Theme"}} <a href="https://github.com/zoomyale/akira" target="_blank" rel="noopener noreferrer">Akira</a></span>
+				</nav>
+			</div>
+
+		</section>
 	</div>
-	<div class="nav-close"></div>
-
-	<section class="page-wrapper han-init-context">
-
-		{{{body}}}
-
-		<div class="nav-footer">
-			<nav class="nav-wrapper">
-				<span class="nav-copy">{{@site.title}} &copy; {{date format='YYYY'}}</span>
-				<span class="nav-credits">{{t "Published with"}} <a href="https://ghost.org" target="_blank">Ghost</a> &bull; {{t "Theme" }} <a href="https://github.com/zoomyale/akira" target="_blank">Akira</a></span>
-			</nav>
-		</div>
-
-	</section>
 
 	{{!-- Load basic scripts --}}
-	<script type="text/javascript" src="{{asset "js/script.js"}}"></script>
+	<script defer id="akira-script" src="{{asset "js/script.js"}}" data-hljs="{{asset "js/highlight.min.js"}}"></script>
 
 	{{!-- Load scripts from other template files --}}
 	{{{block "scripts"}}}

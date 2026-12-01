@@ -2,10 +2,9 @@
   "name": "akira",
   "description": "Ghost Theme",
   "demo": "https://zoomyale.com",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "engines": {
-    "ghost": ">=3.0.0",
-    "ghost-api": "v3"
+    "ghost": ">=5.0.0"
   },
   "license": "MIT",
   "screenshots": {
@@ -33,25 +32,28 @@
     "type": "git",
     "url": "https://github.com/zoomyale/akira.git"
   },
+  "scripts": {
+    "dev": "node scripts/build.mjs dev",
+    "build": "node scripts/build.mjs build",
+    "zip": "node scripts/build.mjs zip",
+    "clean": "node scripts/build.mjs clean",
+    "test": "npx gscan --v5 . && npx gscan --v6 ."
+  },
   "dependencies": {
     "gitalk": "^1.6.2",
     "han-css": "^3.3.0"
   },
   "devDependencies": {
-    "autoprefixer": "^9.1.5",
-    "grunt": "^1.0.4",
-    "grunt-contrib-clean": "^1.1.0",
-    "grunt-contrib-compress": "^1.6.0",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-uglify": "^3.3.0",
-    "grunt-contrib-watch": "^1.0.0",
-    "grunt-postcss": "^0.9.0",
-    "grunt-sass": "^2.1.0",
-    "load-grunt-tasks": "^3.5.2"
+    "archiver": "^7.0.1",
+    "sass": "^1.89.2",
+    "terser": "^5.39.0"
   },
   "config": {
     "posts_per_page": 8,
     "image_sizes": {
+      "xs": {
+        "width": 160
+      },
       "s": {
         "width": 320
       },
@@ -63,6 +65,42 @@
       },
       "xl": {
         "width": 1920
+      }
+    },
+    "card_assets": true,
+    "custom": {
+      "color_scheme": {
+        "type": "select",
+        "options": [
+          "Light",
+          "Dark",
+          "System"
+        ],
+        "default": "System"
+      },
+      "darkmode_accent_color": {
+        "type": "color",
+        "default": "#ff6633"
+      },
+      "disqus_shortname": {
+        "type": "text",
+        "default": "",
+        "group": "post"
+      },
+      "enable_gitalk": {
+        "type": "boolean",
+        "default": true,
+        "group": "post"
+      },
+      "post_share": {
+        "type": "select",
+        "options": [
+          "Default",
+          "Native",
+          "Disabled"
+        ],
+        "default": "Disabled",
+        "group": "post"
       }
     }
   },
