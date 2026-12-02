@@ -2,9 +2,9 @@
 
 一个基于 [Attila](https://github.com/zutrinken/attila) 的 [Ghost](https://github.com/tryghost/ghost/) 中文主题，和 Attila 一样，是强调内容的简约主题。
 
-具体效果可参见 [我的博客](https://zoomyale.com/)。
-
 在原主题的基础上，Akira 主要针对中文显示效果做了调整，包括中文排版、样式优化，保留了社交账号图标配置与 Gitalk 评论支持。
+
+具体效果可参见 [我的博客](https://zoomyale.com/)。
 
 ## 截图
 
