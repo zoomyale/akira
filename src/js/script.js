@@ -29,6 +29,19 @@
     var html = document.documentElement;
 
     /* ========================================================================
+       Preload Ghost sodo-search stylesheet to eliminate first-click delay
+       ======================================================================== */
+    var sodoScript = document.querySelector('script[data-sodo-search]');
+    if (sodoScript && sodoScript.dataset && sodoScript.dataset.styles) {
+      var stylesUrl = sodoScript.dataset.styles;
+      var preloadLink = document.createElement('link');
+      preloadLink.rel = 'preload';
+      preloadLink.as = 'style';
+      preloadLink.href = stylesUrl;
+      document.head.appendChild(preloadLink);
+    }
+
+    /* ========================================================================
        Menu
        ======================================================================== */
     var menu = document.getElementById('menu');

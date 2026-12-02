@@ -2,7 +2,7 @@
 	{{#foreach navigation}}
 		<li class="nav-{{slug}}">
 			<a title="{{label}}" aria-label="{{label}}" href="{{url}}" target="_blank" rel="noopener noreferrer">
-				<i class="icon icon-{{slug}}" aria-hidden="true"></i><span>{{label}}</span>
+				<i class="icon icon-{{slug}}" aria-hidden="true">{{#match slug "douban"}}{{> "icons/icon-douban"}}{{else match slug "dou-ban"}}{{> "icons/icon-douban"}}{{else match slug "xiaohongshu"}}{{> "icons/icon-xiaohongshu"}}{{else match slug "xiao-hong-shu"}}{{> "icons/icon-xiaohongshu"}}{{else match slug "xhs"}}{{> "icons/icon-xiaohongshu"}}{{else match slug "rednote"}}{{> "icons/icon-xiaohongshu"}}{{/match}}</i><span>{{label}}</span>
 			</a>
 		</li>
 	{{/foreach}}

@@ -1,10 +1,10 @@
 # Akira
 
-一个基于 [Attila](https://github.com/zutrinken/attila) 的 [Ghost](https://github.com/tryghost/ghost/) 5.x / 6.x 中文主题，和 Attila 一样，是强调内容的简约主题。
+一个基于 [Attila](https://github.com/zutrinken/attila) 的 [Ghost](https://github.com/tryghost/ghost/) 中文主题，和 Attila 一样，是强调内容的简约主题。
 
 具体效果可参见 [我的博客](https://zoomyale.com/)。
 
-在原主题的基础上，Akira 主要针对中文显示效果做了调整，包括中文排版、样式优化，保留了社交账号图标配置与 Gitalk 评论支持，并同步了新版 Attila 的 Ghost 5.x 特性（移除 jQuery、原生搜索、会员 Portal、原生评论、浅/深色手动切换与后台主题配置等）。
+在原主题的基础上，Akira 主要针对中文显示效果做了调整，包括中文排版、样式优化，保留了社交账号图标配置与 Gitalk 评论支持。
 
 ## 截图
 
@@ -19,32 +19,14 @@ Akira 专属特性：
 * 适配各系统的中文无衬线黑体（同时兼容 Ghost 5 自定义字体）
 * 可自定义的顶栏社交账号链接及图标
 * 带导航的错误 / 404 页
-* 支持 [Gitalk](https://gitalk.github.io/)（自适应暗黑模式与 Ghost 主题色，可在后台开关）
-
-基于 Attila 3.9.x 同步的 Ghost 5.x 特性：
-
-* 完整兼容 Ghost 5.x 与 Ghost 6.x（`card_assets`、Lexical 宽幅/全宽与引文卡片、自定义主题设置、主题色与自定义字体）
-* 纯原生 JavaScript 实现（移除 jQuery，体积更小、加载更快）
+* 支持 [Gitalk](https://gitalk.github.io/)
 * 浅色 / 深色 / 跟随系统 三态主题切换
-* Ghost 原生站内搜索（`data-ghost-search`）
-* Ghost 原生会员（Portal）与原生评论（`{{comments}}`）支持
-* 文章顶部阅读进度条
-* 带行号的代码高亮（Highlight.js v11，仅在含代码块的页面按需懒加载）
-* 支持通过主题后台配置 [Disqus](https://disqus.com/) 与分享按钮
+
 
 ## 设置语言
 
 Akira 是专为中文展示优化的主题，建议在 Ghost 后台 **Settings > General > Publication Language** 中，将语言设置为 `zh`。
 
-## Ghost 5.x 主题配置
-
-在 Ghost 后台 **Settings > Design & branding > Theme** 中可直接配置以下选项：
-
-* **Color scheme**：`System`（跟随系统）/ `Light` / `Dark`
-* **Darkmode accent color**：暗黑模式下的主题强调色
-* **Disqus shortname**（Post）：配置 Disqus 站点短名
-* **Enable gitalk**（Post）：是否加载 Gitalk 静态资源（使用 Ghost 原生评论或 Disqus 时建议关闭以减少资源体积）
-* **Post share**（Post）：文章分享方式（`Disabled` / `Native` 系统原生分享 / `Default` 社交分享图标）
 
 ## 社交账号配置
 
@@ -74,6 +56,8 @@ Akira 支持在顶栏右侧配置社交账号及图标，方法如下：
 | Podcast       | podcast       |
 | 微信            | wechat        |
 | 新浪微博          | weibo         |
+| 豆瓣            | douban        |
+| 小红书           | xiaohongshu / xhs / rednote |
 
 ## 评论配置
 

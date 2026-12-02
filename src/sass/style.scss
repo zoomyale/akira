@@ -870,6 +870,24 @@ textarea {
 	}
 }
 
+.icon-douban svg,
+.icon-dou-ban svg {
+	width: 0.92em;
+	height: 0.92em;
+}
+
+.icon-xiaohongshu,
+.icon-xiao-hong-shu,
+.icon-xhs,
+.icon-rednote {
+	width: 2.1em;
+
+	svg {
+		width: 2.1em;
+		height: 0.95em;
+	}
+}
+
 @keyframes fadein {
 	0% {
 		opacity: 0.2;
@@ -911,6 +929,13 @@ textarea {
 #announcement-bar-root {
 	position: relative;
 	z-index: 9999;
+}
+
+#sodo-search-root,
+#sodo-search-root iframe,
+#ghost-portal-root,
+#ghost-portal-root iframe {
+	color-scheme: light;
 }
 
 .viewport {
@@ -1369,7 +1394,7 @@ textarea {
 		}
 
 		li {
-			margin-right: 0;
+			margin-right: 1rem;
 
 			a {
 				display: inline-flex;
@@ -1740,29 +1765,11 @@ textarea {
 	margin-left: -2em;
 	font-size: 1.8rem;
 	height: 4rem;
-	color: var(--ghost-accent-color);
+	color: #ff6633;
 }
 
 .container .post.featured .inner {
 	position: relative;
-}
-
-.container .post.featured .inner:after {
-	content: '';
-	position: absolute;
-	z-index: -1;
-	top: 0;
-	width: calc(100% - 4rem);
-	height: calc(100% - 2rem);
-	background: var(--ghost-accent-color);
-	opacity: 0.08;
-	border-radius: 8px;
-	margin-left: -6rem;
-	margin-top: 1rem;
-	@media only screen and (max-width: $breakpoint-medium) {
-		width: 100%;
-		margin-left: -4rem;
-	}
 }
 
 /* ==========================================================================
@@ -2259,13 +2266,17 @@ span.post-meta {
 
 .post-nav-prev {
 	float: right;
-	text-align: right;
+	text-align: left;
 
 	.post-nav-teaser {
 		padding-left: 3rem;
 		@media only screen and (max-width: $breakpoint-medium) {
 			padding-left: 0;
 		}
+	}
+
+	.post-nav-title {
+		text-align: left;
 	}
 }
 
