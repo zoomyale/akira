@@ -45,5 +45,22 @@
     "Dark": "深色",
     "Light": "浅色",
     "Page not found. Go to ": "没找到该页面，去翻翻",
-    "Homepage": "首页"
+    "Go to ": "前往",
+    "Homepage": "首页",
+    " (Page %)": "（第 % 页）",
+    " and ": " 和 ",
+    "This page is for paying subscribers only": "此页面仅限付费订阅者阅读",
+    "This post is for paying subscribers only": "此博文仅限付费订阅者阅读",
+    "This page is for subscribers only": "此页面仅限订阅者阅读",
+    "This post is for subscribers only": "此博文仅限订阅者阅读",
+    "This page is for subscribers on the {tiers} only": "此页面仅限 {tiers} 订阅者阅读",
+    "This post is for subscribers on the {tiers} only": "此博文仅限 {tiers} 订阅者阅读",
+    "Upgrade your account": "升级账号",
+    "Subscribe now": "立即订阅",
+    "Already have an account?": "已有账号？",
+    "You've been gifted access to this members-only page.": "你已获赠此会员专属页面的阅读权限。",
+    "You've been gifted access to this members-only post.": "你已获赠此会员专属博文的阅读权限。",
+    "You've been gifted access to this paid page.": "你已获赠此付费页面的阅读权限。",
+    "You've been gifted access to this paid post.": "你已获赠此付费博文的阅读权限。",
+    "Dismiss": "关闭"
 }

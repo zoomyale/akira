@@ -6,13 +6,13 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 
 	{{!-- Base Meta --}}
-	<title>{{meta_title}}</title>
+	<title>{{meta_title page=(t " (Page %)")}}</title>
 	<meta name="HandheldFriendly" content="True" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 	{{!-- Styles --}}
-	<link rel="stylesheet" type="text/css" href="{{asset "css/style.css"}}" />
 	<link rel="stylesheet" media="all" href="{{asset "css/han.min.css"}}" />
+	<link rel="stylesheet" type="text/css" href="{{asset "css/style.css"}}" />
 	{{{block "styles"}}}
 
 	{{!-- Prevent dark/light mode FOUC --}}
