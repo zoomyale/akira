@@ -25,7 +25,7 @@ Akira 专属特性：
 
 ## 设置语言
 
-Akira 是专为中文展示优化的主题，建议在 Ghost 后台 **Settings > General > Publication Language** 中，将语言设置为 `zh`。
+Akira 是专为中文展示优化的主题，建议在 Ghost 后台 **Settings > General > Publication Language** 中，将语言设置为 `zh`（简体中文）或 `zh-Hant`（繁体中文，与 Ghost 官方 i18n 标准一致）。
 
 
 ## 社交账号配置
