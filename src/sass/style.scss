@@ -11,6 +11,17 @@ $breakpoint-medium: 640px;
 $breakpoint-small: 480px;
 $inner: calc(64rem + 8vw);
 $font-cjk-sans: "Noto Sans", "Helvetica Neue", Helvetica, "Nimbus Sans L", Arial, "Liberation Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Microsoft YaHei", "Wenquanyi Micro Hei", "WenQuanYi Zen Hei", "ST Heiti", SimHei, "WenQuanYi Zen Hei Sharp", sans-serif;
+$font-cjk-tc-sans: "Noto Sans", "Helvetica Neue", Helvetica, "Nimbus Sans L", Arial, "Liberation Sans", "PingFang TC", "Noto Sans CJK TC", "Source Han Sans TC", "Source Han Sans TW", "Microsoft JhengHei", "Heiti TC", "LiHei Pro", sans-serif;
+
+:root {
+	--font-cjk-sans: #{$font-cjk-sans};
+}
+
+:root:lang(zh-Hant),
+:root:lang(zh-TW),
+:root:lang(zh-HK) {
+	--font-cjk-sans: #{$font-cjk-tc-sans};
+}
 
 /* ==========================================================================
    Basics
@@ -26,7 +37,7 @@ html.menu-active {
 }
 
 body {
-	font-family: var(--gh-font-body, #{$font-cjk-sans});
+	font-family: var(--gh-font-body, var(--font-cjk-sans));
 	font-size: 1em;
 	line-height: 1.5em;
 	font-weight: 400;
@@ -78,39 +89,39 @@ textarea {
 		}
 	}
 
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
+	h1:not([class*="kg-"]),
+	h2:not([class*="kg-"]),
+	h3:not([class*="kg-"]),
+	h4:not([class*="kg-"]),
+	h5:not([class*="kg-"]),
+	h6:not([class*="kg-"]) {
 		margin: 0 0 3.2rem;
 		line-height: 1.25em;
-		font-family: var(--gh-font-heading, #{$font-cjk-sans});
+		font-family: var(--gh-font-heading, var(--font-cjk-sans));
 		text-rendering: optimizeLegibility;
 		color: var(--color-content-lead);
 	}
 
-	h1 {
+	h1:not([class*="kg-"]) {
 		font-size: 4rem;
 		text-indent: -1px;
 	}
 
-	h2 {
+	h2:not([class*="kg-"]) {
 		font-size: 3rem;
 		text-indent: -1px;
 	}
 
-	h3 {
+	h3:not([class*="kg-"]) {
 		font-size: 2.4rem;
 	}
 
-	h4 {
+	h4:not([class*="kg-"]) {
 		font-size: 2rem;
 	}
 
-	h5,
-	h6 {
+	h5:not([class*="kg-"]),
+	h6:not([class*="kg-"]) {
 		font-size: 2rem;
 		font-weight: 500;
 	}
@@ -124,7 +135,7 @@ textarea {
 		font-weight: inherit;
 	}
 
-	p {
+	p:not([class*="kg-"]) {
 		margin: 0 0 2.4rem;
 	}
 
@@ -226,6 +237,8 @@ textarea {
 	em,
 	i:not(.icon) {
 		font-style: normal;
+		border-bottom: 0;
+		padding-bottom: 0;
 		text-emphasis: filled circle var(--ghost-accent-color);
 		-webkit-text-emphasis: filled circle var(--ghost-accent-color);
 	}
@@ -386,7 +399,7 @@ textarea {
 		}
 	}
 
-	img {
+	img:not([class*="kg-"]) {
 		display: block;
 		max-width: 100%;
 		height: auto;
@@ -397,7 +410,7 @@ textarea {
 		margin: 0 0 3rem;
 	}
 
-	form {
+	form:not([class*="kg-"]) {
 		p {
 			margin: 0 0 2rem;
 		}
@@ -409,24 +422,24 @@ textarea {
 		}
 	}
 
-	label {
+	label:not([class*="kg-"]) {
 		display: block;
 		margin-bottom: 0.5rem;
-		font-family: var(--gh-font-heading, #{$font-cjk-sans});
+		font-family: var(--gh-font-heading, var(--font-cjk-sans));
 		font-weight: 500;
 		color: var(--color-content-main);
 	}
 
-	select,
-	textarea,
-	input[type="url"],
-	input[type="tel"],
-	input[type="text"],
-	input[type="email"],
-	input[type="month"],
-	input[type="number"],
-	input[type="search"],
-	input[type="password"] {
+	select:not([class*="kg-"]),
+	textarea:not([class*="kg-"]),
+	input[type="url"]:not([class*="kg-"]),
+	input[type="tel"]:not([class*="kg-"]),
+	input[type="text"]:not([class*="kg-"]),
+	input[type="email"]:not([class*="kg-"]),
+	input[type="month"]:not([class*="kg-"]),
+	input[type="number"]:not([class*="kg-"]),
+	input[type="search"]:not([class*="kg-"]),
+	input[type="password"]:not([class*="kg-"]) {
 		width: 100%;
 		height: auto;
 		padding: 1rem;
@@ -451,9 +464,9 @@ textarea {
 		}
 	}
 
-	input[type="reset"],
-	input[type="submit"],
-	input[type="button"],
+	input[type="reset"]:not([class*="kg-"]),
+	input[type="submit"]:not([class*="kg-"]),
+	input[type="button"]:not([class*="kg-"]),
 	.button {
 		display: block;
 		padding: 1rem;
@@ -630,6 +643,9 @@ textarea {
 		}
 
 		.kg-image {
+			display: block;
+			max-width: 100%;
+			height: auto;
 			margin: 0 auto;
 		}
 
@@ -836,6 +852,52 @@ textarea {
 	.kg-toggle-card + .kg-toggle-card {
 		margin-top: calc(-3rem - 1px);
 	}
+
+	// Ghost 6 Koenig cards & membership CTA compatibility
+	.kg-collection-card {
+		--text-color: var(--color-content-main);
+
+		.kg-collection-card-img img {
+			margin: 0;
+		}
+	}
+
+	.kg-signup-card .kg-signup-card-input {
+		color: #222;
+	}
+
+	.kg-product-card .kg-product-card-container {
+		color: #222;
+	}
+
+	.kg-card a:not([class]),
+	.gh-post-upgrade-cta a:not([class]) {
+		box-shadow: none;
+
+		&:focus,
+		&:hover {
+			box-shadow: none;
+		}
+	}
+
+	.kg-card p,
+	.kg-card li,
+	.gh-post-upgrade-cta p {
+		text-align: inherit;
+	}
+}
+
+// Prevent Han.css high-specificity :lang() rules from overriding Ghost 6 custom typography
+article .post-content strong,
+article .post-content blockquote {
+	font-family: inherit;
+}
+
+article .post-content > p,
+article .post-content > blockquote,
+article .post-content > ul,
+article .post-content > ol {
+	margin-top: 0;
 }
 
 /* ==========================================================================
@@ -929,6 +991,9 @@ textarea {
 	z-index: 9999;
 }
 
+#announcement-bar-root,
+#announcement-bar-root iframe,
+#gh-gift-toast,
 #sodo-search-root,
 #sodo-search-root iframe,
 #ghost-portal-root,
@@ -958,6 +1023,18 @@ body > input[style*="position: fixed"] {
 	position: relative;
 	overflow-x: hidden;
 	overflow-x: clip;
+}
+
+.page-no-header {
+	padding-top: calc(10rem + 2vw);
+
+	@media only screen and (max-width: $breakpoint-medium) {
+		padding-top: calc(8rem + 2vw);
+	}
+
+	&:has(.post-content > .kg-width-full:first-child) {
+		padding-top: 0;
+	}
 }
 
 // Reframe responsive video wrapper
@@ -1047,7 +1124,7 @@ body > input[style*="position: fixed"] {
 	display: block;
 	margin: 0;
 	padding: 0;
-	font-family: var(--gh-font-heading, #{$font-cjk-sans});
+	font-family: var(--gh-font-heading, var(--font-cjk-sans));
 	font-weight: 700;
 	font-size: 5.2rem;
 	line-height: 1em;
@@ -1109,6 +1186,7 @@ body > input[style*="position: fixed"] {
 	}
 
 	.archive-title {
+		font-family: var(--gh-font-heading, var(--font-cjk-sans));
 		font-size: 4em;
 		line-height: 1em;
 		margin: 1rem 0;
@@ -1783,7 +1861,7 @@ body > input[style*="position: fixed"] {
 	margin-left: -2em;
 	font-size: 1.8rem;
 	height: 4rem;
-	color: #ff6633;
+	color: var(--ghost-accent-color);
 }
 
 .container .post.featured .inner {
@@ -1896,7 +1974,7 @@ body > input[style*="position: fixed"] {
 	position: relative;
 	z-index: 10;
 	margin: 0 0 2rem;
-	font-family: var(--gh-font-heading, #{$font-cjk-sans});
+	font-family: var(--gh-font-heading, var(--font-cjk-sans));
 	font-size: 3.2rem;
 	line-height: 1.25em;
 	font-weight: 600;
@@ -2346,7 +2424,7 @@ span.post-meta {
 .post-nav-title {
 	margin: 0 0 0.5rem;
 	padding: 0;
-	font-family: var(--gh-font-heading, #{$font-cjk-sans});
+	font-family: var(--gh-font-heading, var(--font-cjk-sans));
 	font-size: 2rem;
 	line-height: 3rem;
 	display: -webkit-box;

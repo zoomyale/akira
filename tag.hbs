@@ -18,10 +18,10 @@
 		{{#if feature_image}}
 		<div class="blog-cover cover">
 			<img
-				srcset="{{img_url feature_image size="s"}} 320w,
-					{{img_url feature_image size="m"}} 640w,
-					{{img_url feature_image size="l"}} 960w,
-					{{img_url feature_image size="xl"}} 1920w"
+				srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+					{{img_url feature_image size="m" format="webp"}} 640w,
+					{{img_url feature_image size="l" format="webp"}} 960w,
+					{{img_url feature_image size="xl" format="webp"}} 1920w"
 				sizes="100vw"
 				src="{{img_url feature_image size="xl"}}"
 				alt="{{name}}"

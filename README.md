@@ -16,11 +16,12 @@ Akira 专属特性：
 
 * 支持[汉字标准格式](https://hanzi.pro/)（Han.css）
 * 为中文阅读优化的排版与字号间距
-* 适配各系统的中文无衬线黑体（同时兼容 Ghost 5 自定义字体）
+* 适配各系统的简繁中文无衬线黑体（同时兼容 Ghost 5/6 自定义字体）
 * 可自定义的顶栏社交账号链接及图标
 * 带导航的错误 / 404 页
-* 支持 [Gitalk](https://gitalk.github.io/)
+* 支持 [Gitalk](https://gitalk.github.io/) 与 Ghost 原生评论（深浅色主题自动同步）
 * 浅色 / 深色 / 跟随系统 三态主题切换
+* 支持 Ghost 6 Portal 分享弹窗、原生分享与经典分享方式
 
 
 ## 设置语言
@@ -61,7 +62,7 @@ Akira 支持在顶栏右侧配置社交账号及图标，方法如下：
 
 ## 评论配置
 
-Akira 同时兼容 Ghost 5 原生评论、Disqus 与 Gitalk：
+Akira 同时兼容 Ghost 5/6 原生评论、Disqus 与 Gitalk：
 
 ### 1. Ghost 原生评论
 
@@ -86,7 +87,7 @@ Akira 同时兼容 Ghost 5 原生评论、Disqus 与 Gitalk：
     owner: 'GitHub repo owner',
     admin: ['GitHub repo owner and collaborators'],
     id: location.pathname,
-    language: 'zh-CN'
+    language: 'zh-CN' // 繁体中文可设为 'zh-TW'
   });
 </script>
 ```

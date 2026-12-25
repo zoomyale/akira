@@ -11,7 +11,7 @@
 			</span>
 			{{#if profile_image}}
 				<figure class="archive-avatar">
-					<img src="{{img_url profile_image size="s"}}" alt="{{name}}" />
+					<img src="{{img_url profile_image size="s" format="webp"}}" alt="{{name}}" />
 				</figure>
 			{{else}}
 				<figure class="archive-avatar avatar"></figure>
@@ -35,7 +35,7 @@
 					<a target="_blank" rel="noopener noreferrer" href="{{social_url type="linkedin"}}" title="{{t "LinkedIn"}}"><i class="icon icon-linkedin" aria-hidden="true">{{> "icons/icon-linkedin"}}</i><span>{{t "LinkedIn"}}</span></a>
 				{{/if}}
 				{{#if bluesky}}
-					<a target="_blank" rel="noopener noreferrer" href="{{social_url type="bluesky"}}" title="{{t "BlueSky"}}"><i class="icon icon-bluesky" aria-hidden="true">{{> "icons/icon-bluesky"}}</i><span>{{t "BlueSky"}}</span></a>
+					<a target="_blank" rel="noopener noreferrer" href="{{social_url type="bluesky"}}" title="{{t "Bluesky"}}"><i class="icon icon-bluesky" aria-hidden="true">{{> "icons/icon-bluesky"}}</i><span>{{t "Bluesky"}}</span></a>
 				{{/if}}
 				{{#if threads}}
 					<a target="_blank" rel="noopener noreferrer" href="{{social_url type="threads"}}" title="{{t "Threads"}}"><i class="icon icon-threads" aria-hidden="true">{{> "icons/icon-threads"}}</i><span>{{t "Threads"}}</span></a>
@@ -58,10 +58,10 @@
 		{{#if cover_image}}
 		<div class="blog-cover cover">
 			<img
-				srcset="{{img_url cover_image size="s"}} 320w,
-					{{img_url cover_image size="m"}} 640w,
-					{{img_url cover_image size="l"}} 960w,
-					{{img_url cover_image size="xl"}} 1920w"
+				srcset="{{img_url cover_image size="s" format="webp"}} 320w,
+					{{img_url cover_image size="m" format="webp"}} 640w,
+					{{img_url cover_image size="l" format="webp"}} 960w,
+					{{img_url cover_image size="xl" format="webp"}} 1920w"
 				sizes="100vw"
 				src="{{img_url cover_image size="xl"}}"
 				alt="{{name}}"

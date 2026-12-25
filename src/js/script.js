@@ -124,10 +124,36 @@
     });
 
     /* ========================================================================
-       Theme Switcher
+       Theme Switcher & Ghost Comments Theme Sync
        ======================================================================== */
     var themeToggle = document.querySelector('.js-theme');
     var themeText = themeToggle ? themeToggle.querySelector('.theme-text') : null;
+    var darkMediaQuery = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)')
+      : null;
+
+    function syncCommentsTheme() {
+      var commentsScript = document.querySelector('script[data-ghost-comments]');
+      if (!commentsScript) return;
+
+      var mode = 'light';
+      if (html.classList.contains('theme-dark')) {
+        mode = 'dark';
+      } else if (html.classList.contains('theme-light')) {
+        mode = 'light';
+      } else if (darkMediaQuery && darkMediaQuery.matches) {
+        mode = 'dark';
+      }
+
+      if (commentsScript.getAttribute('data-color-scheme') !== mode) {
+        commentsScript.setAttribute('data-color-scheme', mode);
+      }
+
+      var computedAccent = getComputedStyle(html).getPropertyValue('--ghost-accent-color').trim();
+      if (computedAccent && commentsScript.getAttribute('data-accent-color') !== computedAccent) {
+        commentsScript.setAttribute('data-accent-color', computedAccent);
+      }
+    }
 
     function applySystemTheme() {
       html.classList.remove('theme-dark', 'theme-light');
@@ -135,6 +161,7 @@
       if (themeText) {
         themeText.textContent = themeToggle.getAttribute('data-system');
       }
+      syncCommentsTheme();
     }
 
     function applyDarkTheme() {
@@ -144,6 +171,7 @@
       if (themeText) {
         themeText.textContent = themeToggle.getAttribute('data-dark');
       }
+      syncCommentsTheme();
     }
 
     function applyLightTheme() {
@@ -153,6 +181,7 @@
       if (themeText) {
         themeText.textContent = themeToggle.getAttribute('data-light');
       }
+      syncCommentsTheme();
     }
 
     if (themeToggle) {
@@ -178,6 +207,21 @@
           applySystemTheme();
         }
       });
+    } else {
+      syncCommentsTheme();
+    }
+
+    if (darkMediaQuery) {
+      var onSystemThemeChange = function () {
+        if (!html.classList.contains('theme-dark') && !html.classList.contains('theme-light')) {
+          syncCommentsTheme();
+        }
+      };
+      if (typeof darkMediaQuery.addEventListener === 'function') {
+        darkMediaQuery.addEventListener('change', onSystemThemeChange);
+      } else if (typeof darkMediaQuery.addListener === 'function') {
+        darkMediaQuery.addListener(onSystemThemeChange);
+      }
     }
 
     /* ========================================================================
@@ -293,7 +337,7 @@
     }
 
     /* ========================================================================
-       Native Web Share Button
+       Native Web Share & Portal Share Fallback
        ======================================================================== */
     var shareButton = document.getElementById('share-button');
     if (shareButton) {
@@ -312,6 +356,24 @@
           shareContainer.style.display = 'none';
         }
       }
+    }
+
+    var portalShareButton = document.getElementById('portal-share-button');
+    if (portalShareButton) {
+      portalShareButton.addEventListener('click', function (e) {
+        // When Portal is loaded, let Ghost Portal handle #/share natively
+        if (document.querySelector('script[data-ghost]') || document.getElementById('ghost-portal-root')) {
+          return;
+        }
+        e.preventDefault();
+        var shareUrl = portalShareButton.getAttribute('data-url') || window.location.href;
+        var shareTitle = portalShareButton.getAttribute('data-title') || document.title;
+        if (typeof navigator.share === 'function') {
+          navigator.share({ title: shareTitle, url: shareUrl }).catch(function () {});
+        } else if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(shareUrl).catch(function () {});
+        }
+      });
     }
   });
 })();

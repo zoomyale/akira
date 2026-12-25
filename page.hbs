@@ -9,10 +9,10 @@
 		{{#if feature_image}}
 		<div class="post-cover cover">
 			<img
-				srcset="{{img_url feature_image size="s"}} 320w,
-					{{img_url feature_image size="m"}} 640w,
-					{{img_url feature_image size="l"}} 960w,
-					{{img_url feature_image size="xl"}} 1920w"
+				srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+					{{img_url feature_image size="m" format="webp"}} 640w,
+					{{img_url feature_image size="l" format="webp"}} 960w,
+					{{img_url feature_image size="xl" format="webp"}} 1920w"
 				sizes="100vw"
 				src="{{img_url feature_image size="xl"}}"
 				alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
@@ -23,7 +23,7 @@
 </header>
 {{/match}}
 
-<main class="content" role="main">
+<main class="content{{#match @page.show_title_and_feature_image}}{{else}} page-no-header{{/match}}" role="main">
 	<article class="{{post_class}}">
 		<div class="inner">
 

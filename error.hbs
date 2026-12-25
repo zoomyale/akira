@@ -13,7 +13,7 @@
 			<div class="inner">
 
 				<section class="post-content">
-					<p>{{t "Page not found. Go to "}}<a href="{{@site.url}}">{{t "Homepage"}}</a></p>
+					<p>{{#match statusCode 404}}{{t "Page not found. Go to "}}{{else}}{{message}}. {{t "Go to "}}{{/match}}<a href="{{@site.url}}">{{t "Homepage"}}</a></p>
 				</section>
 
 			</div>

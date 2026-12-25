@@ -97,6 +97,7 @@
         "options": [
           "Default",
           "Native",
+          "Portal",
           "Disabled"
         ],
         "default": "Disabled",
