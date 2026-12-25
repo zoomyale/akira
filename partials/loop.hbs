@@ -2,14 +2,19 @@
 	{{pagination}}
 </div>
 
-{{#foreach posts}}
+{{#foreach posts visibility="all"}}
 
 <article class="{{post_class}}">
 	<div class="inner">
 		<div class="box post-box">
+			{{#if featured}}
+				<span class="post-feature">
+					<i class="icon icon-star" aria-hidden="true">{{> "icons/icon-star"}}</i>
+				</span>
+			{{/if}}
 			<h2 class="post-title"><a href="{{url}}">{{{title}}}</a></h2>
 			<span class="post-meta">
-				<time datetime="{{date format='DD-MM-YYYY'}}">{{date format="YYYY-MM-DD"}}</time>
+				<time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY-MM-DD"}}</time>
 				{{tags separator=" " prefix="# "}}
 			</span>
 			<p class="post-excerpt">{{excerpt}}&hellip;</p>

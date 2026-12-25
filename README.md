@@ -2,9 +2,9 @@
 
 一个基于 [Attila](https://github.com/zutrinken/attila) 的 [Ghost](https://github.com/tryghost/ghost/) 中文主题，和 Attila 一样，是强调内容的简约主题。
 
-具体效果可参见 [我的博客](https://zoomyale.com/)。
+在原主题的基础上，Akira 主要针对中文显示效果做了调整，包括中文排版、样式优化，保留了社交账号图标配置与 Gitalk 评论支持。
 
-在原主题的基础上，Akira 主要针对中文显示效果做了调整，包括中文排版、样式优化，并且增加了社交账号配置，精简了主题包，删除不适用于中文的文件，以提升加载速度。
+具体效果可参见 [我的博客](https://zoomyale.com/)。
 
 ## 截图
 
@@ -12,43 +12,36 @@
 
 ## 特性
 
-优化后独有的特性：
+Akira 专属特性：
 
-* 支持[汉字标准格式](https://hanzi.pro/)
-* 为中文展示优化的样式
-* 适配各系统的中文黑体
-* 可自定义的社交账号链接及图标
-* 带导航的 404 页
+* 支持[汉字标准格式](https://hanzi.pro/)（Han.css）
+* 为中文阅读优化的排版与字号间距
+* 适配各系统的中文无衬线黑体（同时兼容 Ghost 5 自定义字体）
+* 可自定义的顶栏社交账号链接及图标
+* 带导航的错误 / 404 页
 * 支持 [Gitalk](https://gitalk.github.io/)
+* 浅色 / 深色 / 跟随系统 三态主题切换
 
-原主题支持的特性：
-
-* 响应式设计
-* 暗黑模式（跟随系统自动切换）
-* 文章阅读进度
-* 带行号的代码块
-* 支持 [Disqus](https://disqus.com/)
 
 ## 设置语言
 
-Akira 是专为中文展示优化的主题，换言之，无法保证中文以外的文字展示效果。
+Akira 是专为中文展示优化的主题，建议在 Ghost 后台 **Settings > General > Publication Language** 中，将语言设置为 `zh`。
 
-为保证样式展示正常，请务必在 Ghost 后台 SETTINGS > General > Publication Language 中，将语言设置为 `zh`。
 
 ## 社交账号配置
 
 ![icons.png](https://i.loli.net/2020/05/06/vAd7U4QtcbKuCn9.png)
 
-Akira 支持配置社交账号及图标，方法如下。
+Akira 支持在顶栏右侧配置社交账号及图标，方法如下：
 
-1. 进入 Ghost 后台的 __Design__
-2. 在 __Secondary Navigation__ 中配置标签（即导航项名称栏）和社交链接，目前支持的社交账号有：
+1. 进入 Ghost 后台的 **Settings > Navigation**
+2. 在 **Secondary Navigation** 中配置标签（导航项名称）和社交链接，目前支持的社交账号有：
 
 | 社交账号          | 标签（不区分大小写）    |
 |---------------|---------------|
 | Twitter       | twitter       |
 | Facebook      | facebook      |
-| Github        | github        |
+| GitHub        | github        |
 | LinkedIn      | linkedin      |
 | StackOverflow | stackoverflow |
 | Instagram     | instagram     |
@@ -63,59 +56,76 @@ Akira 支持配置社交账号及图标，方法如下。
 | Podcast       | podcast       |
 | 微信            | wechat        |
 | 新浪微博          | weibo         |
+| 豆瓣            | douban        |
+| 小红书           | xiaohongshu / xhs / rednote |
 
+## 评论配置
 
-## 设置 [Disqus](https://disqus.com/)
+Akira 同时兼容 Ghost 5 原生评论、Disqus 与 Gitalk：
 
-1. 进入 Ghost 后台的 __Code injection__
-2. 把这段代码加到 __Blog Header__（注意替换引号中内容）:  
+### 1. Ghost 原生评论
 
-````
-<script>var disqus = 'YOUR_DISQUS_SHORTNAME';</script>
-````
+直接在 Ghost 后台 **Settings > Membership > Commenting** 中开启即可；若不使用 Gitalk，可在主题设置中关闭 **Enable gitalk**。
 
-## 设置 [Gitalk](https://gitalk.github.io/)
+### 2. Disqus
 
-1. 创建 GitHub Application，如果没有点击[这里申请](https://github.com/settings/applications/new)，`Authorization callback URL` 填写 Blog 域名
-2. 进入 Ghost 后台的 __Code injection__
-3. 把配置代码加到 __Blog Footer__，详细设置项说明可参考[官方文档](https://github.com/gitalk/gitalk/blob/master/readme-cn.md)（注意替换引号中内容）:  
+在 Ghost 后台主题设置中的 **Disqus shortname** 填入你的 Disqus shortname（同样兼容旧版通过 Code Injection 注入 `var disqus = 'YOUR_DISQUS_SHORTNAME';` 的方式）。
 
-````
+### 3. Gitalk
+
+1. 创建 GitHub Application（[点击申请](https://github.com/settings/applications/new)），`Authorization callback URL` 填写博客域名
+2. 确保主题设置中的 **Enable gitalk** 为开启状态
+3. 进入 Ghost 后台的 **Code injection**，将配置代码加入 **Site Footer**（详细说明参见[官方文档](https://github.com/gitalk/gitalk/blob/master/readme-cn.md)）：
+
+```html
 <script>
   var gitalk = new Gitalk({
     clientID: 'GitHub Application Client ID',
     clientSecret: 'GitHub Application Client Secret',
     repo: 'GitHub repo',
     owner: 'GitHub repo owner',
-    admin: ['GitHub repo owner and collaborators, only these guys can initialize github issues'],
+    admin: ['GitHub repo owner and collaborators'],
     id: location.pathname,
     language: 'zh-CN'
   });
 </script>
-````
+```
 
-另外，需注意若同时设置了 Disqus 和 Gitalk，会优先使用 Disqus。
-
+> 注：若同时配置了 Disqus 与 Gitalk，外置评论区会优先使用 Disqus。
 
 ## 主题开发
 
-安装 [Grunt](https://gruntjs.com/getting-started/)：
+安装依赖：
 
-	npm install -g grunt-cli
+```bash
+npm install
+```
 
-安装 Grunt 依赖：
+开发监听：
 
-	npm install
+```bash
+npm run dev
+```
 
-构造 Grunt 项目：
+构建生产资源：
 
-	grunt build
+```bash
+npm run build
+```
 
-Grunt 打包：
+检查 Ghost 5.x & 6.x 主题兼容性：
 
-	grunt compress
+```bash
+npm test
+```
 
-打包后的主题文件会写入到 `dist/<theme-name>.zip`，你可以直接将该 zip 文件上传到 Ghost。
+构建并打包主题 zip：
+
+```bash
+npm run zip
+```
+
+打包后的主题文件会输出到 `dist/akira.zip`，可直接上传到 Ghost 后台。
 
 ## License
 
